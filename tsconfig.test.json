@@ -1,0 +1,20 @@
+{
+  /*
+   * The tests cover the pure logic only, so they compile to CommonJS and run
+   * under `node --test` with no bundler and no runtime dependencies. CJS is
+   * deliberate: the sources use extensionless relative imports (what Next's
+   * `transpilePackages` expects), which Node's ESM resolver would reject.
+   */
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist-test",
+    "rootDir": ".",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["src/pack.ts", "src/random.ts", "src/query.ts", "src/modes/*.ts", "src/index.ts", "tests/**/*.ts"]
+}

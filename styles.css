@@ -1,0 +1,141 @@
+/*
+ * Styles the engine's own components and modes need, plus the design tokens
+ * they are written against. Import once in the host app, before its own sheet,
+ * so the app can override any token:
+ *
+ *   @import "@webdevmario/pack-play/styles.css";
+ *
+ * Tokens are space-separated RGB channels, not hex, so Tailwind's opacity
+ * modifiers work (`bg-surface/50`, `border-border/10`). The Tailwind preset in
+ * tailwind-preset.ts maps the utility names onto these variables.
+ */
+
+:root {
+  /* Elevation ladder: bg < surface < surface-raised < surface-hover */
+  --color-bg: 26 27 46;
+  --color-surface: 37 39 66;
+  --color-surface-raised: 42 45 74;
+  --color-surface-hover: 51 54 90;
+  --color-border: 255 255 255; /* used at low alpha: border-border/10 */
+
+  --color-text: 232 232 240;
+  --color-text-muted: 154 155 180;
+  --color-text-subtle: 118 119 133;
+
+  /* Selection states. */
+  --color-primary: 255 83 80;
+  /*
+   * Primary call to action. Deliberately not green: green means "found" across
+   * every mode (win banners, found cells, solved words), so a green CTA would
+   * read as a status rather than an action.
+   */
+  --color-cta: 13 148 136;
+  --color-cta-strong: 17 180 165;
+  --color-accent: 169 143 243;
+  --color-success: 122 199 76;
+  --color-warning: 247 208 44;
+  --color-info: 99 144 240;
+
+  --font-display: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+/* Lift on hover, used by Card variant="interactive". */
+.pp-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pp-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.3);
+}
+
+/* Word search grid cell. */
+.ws-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /*
+   * Set by the grid container from the puzzle's grid size. Clamped at 32px, so
+   * desktop is a fixed size and only narrow viewports shrink.
+   */
+  width: var(--ws-cell, 32px);
+  height: var(--ws-cell, 32px);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(0.55rem, calc(var(--ws-cell, 32px) * 0.5), 0.8rem);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+.ws-cell:hover {
+  background: rgb(var(--color-surface-hover));
+}
+.ws-cell.selected {
+  background: rgb(var(--color-primary));
+  color: white;
+}
+/*
+ * Found cells don't paint a solid block: the per-word capsule overlay is the
+ * indicator, and a filled cell under it just competes with it. The letter
+ * brightens instead, so found runs still read as locked in.
+ */
+.ws-cell.found {
+  background: transparent;
+  color: rgb(var(--color-text));
+  font-weight: 700;
+}
+
+/* Found-word capsule entry. Components also skip it under reduced motion. */
+@keyframes ws-found-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal enter transitions. Gated in the component too, via useReducedMotion. */
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modal-backdrop-in 180ms ease-out;
+}
+
+.animate-modal-panel {
+  animation: modal-panel-in 200ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-lift:hover {
+    transform: none;
+  }
+
+  .animate-modal-backdrop,
+  .animate-modal-panel {
+    animation: none !important;
+  }
+
+  [style*="ws-found-in"] {
+    animation: none !important;
+  }
+}
