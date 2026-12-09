@@ -38,6 +38,8 @@ export const ENTITIES: TestEntity[] = [
   entity(10, "porygon2", ["normal"], "gen-ii", "pink"),
   entity(11, "mr-mime", ["psychic", "fairy"], "gen-i", "pink"),
   entity(12, "sudowoodo", ["rock"], "gen-ii", "brown"),
+  // A variant of row 4, to exercise the identify question's name guard.
+  entity(13, "charmander-mega", ["fire"], "gen-i", "red"),
 ];
 
 /** Row 13 stands in for a row the source dataset has no sprite for. */

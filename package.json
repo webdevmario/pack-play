@@ -1,6 +1,6 @@
 {
   "name": "@webdevmario/pack-play",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Data-agnostic mini-game engine: silhouette guessing, word search, matching and facet-driven multiple-choice quizzes over any pack of named, pictured entities.",
   "license": "MIT",
   "repository": {

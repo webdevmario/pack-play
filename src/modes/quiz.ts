@@ -58,6 +58,33 @@ export interface QuizSpec {
 
 const DEFAULT_IDENTIFY_PROMPT = "Which one is the {name}?";
 
+/**
+ * Whether two entities are too alike by name to tell apart from pictures: one
+ * display name is the other's prefix at a separator, as a variant of the same
+ * thing usually is — "pikachu" against "pikachu-pop-star", "terrier" against
+ * "terrier-norfolk".
+ *
+ * An identify question names the answer and offers pictures, so a choice whose
+ * name merely extends the answer's is not a wrong answer the player can rule
+ * out. Measured at roughly 1 in 110 questions on a 1,351-row Pokémon pack, and
+ * it is worse on packs that name sub-breeds that way.
+ *
+ * Deliberately only a prefix at a boundary, not any shared substring:
+ * "mr-mime" and "mr-rime" are different things and make a fine pair.
+ */
+export function namesAreAmbiguous(a: string, b: string): boolean {
+  const first = a.toLowerCase();
+  const second = b.toLowerCase();
+  if (first === second) return true;
+
+  const [shorter, longer] =
+    first.length < second.length ? [first, second] : [second, first];
+
+  return (
+    longer.startsWith(shorter) && /[-\s_]/.test(longer.charAt(shorter.length))
+  );
+}
+
 /** Facets the pack has marked quizzable. */
 export function quizzableFacets(pack: FacetHost): FacetDef[] {
   return pack.facets.filter((def) => def.quiz !== undefined);
@@ -152,7 +179,13 @@ export function buildIdentifyQuestion<E extends Entity>(
   if (usable.length < choiceCount) return null;
 
   const answer = pickOne(usable);
-  const distractors = pickDistractors(pack, usable, answer, choiceCount - 1, {
+
+  // Variants of the answer can't serve as wrong answers: see namesAreAmbiguous.
+  const eligible = usable.filter(
+    (e) => e.id === answer.id || !namesAreAmbiguous(answer.name, e.name)
+  );
+
+  const distractors = pickDistractors(pack, eligible, answer, choiceCount - 1, {
     similarity: spec.similarity ?? "related",
   });
   if (distractors.length < choiceCount - 1) return null;

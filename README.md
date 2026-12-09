@@ -11,7 +11,7 @@ from, a Tailwind preset, and the query layer that filters and samples a pack.
 ## Installing
 
 ```bash
-npm i github:webdevmario/pack-play#v0.1.0
+npm i github:webdevmario/pack-play#v0.2.0
 ```
 
 It ships **TypeScript sources, not a build**. In a Next app, transpile it:
@@ -118,7 +118,9 @@ names a value and offers names (`present: "name"`) — its wrong answers all
 *lack* the asked value but are ranked by similarity on every *other* facet, so
 they sit in the same neighbourhood as the answer. An **identify** question names
 an entity and offers pictures (`present: "image"`), with wrong answers drawn
-from the same facet bucket. Both report `answer`, and `isCorrect(question, choice)`
+from the same facet bucket but never a *variant* of the answer — "pikachu"
+against "pikachu-pop-star", or "terrier" against "terrier-norfolk", cannot be
+told apart from pictures and so is not a wrong answer at all. Both report `answer`, and `isCorrect(question, choice)`
 settles a guess.
 
 ## UI

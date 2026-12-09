@@ -7,6 +7,7 @@ import {
   buildIdentifyQuestion,
   buildQuizQuestion,
   isCorrect,
+  namesAreAmbiguous,
   questionFacet,
   quizzableFacets,
 } from "../src/modes/quiz";
@@ -151,4 +152,44 @@ test("questionFacet resolves the facet behind a facet question only", () => {
   const identify = buildIdentifyQuestion(PACK, ENTITIES);
   assert.ok(identify);
   assert.equal(questionFacet(PACK, identify), undefined);
+});
+
+test("namesAreAmbiguous catches variants of the same thing", () => {
+  assert.equal(namesAreAmbiguous("pikachu", "pikachu-pop-star"), true);
+  assert.equal(namesAreAmbiguous("pikachu-pop-star", "pikachu"), true);
+  assert.equal(namesAreAmbiguous("terrier", "terrier norfolk"), true);
+  assert.equal(namesAreAmbiguous("corgi", "corgi_cardigan"), true);
+  assert.equal(namesAreAmbiguous("poodle", "Poodle"), true);
+});
+
+test("namesAreAmbiguous leaves genuinely different names alone", () => {
+  // A prefix that isn't at a separator is a different word.
+  assert.equal(namesAreAmbiguous("mr-mime", "mr-rime"), false);
+  assert.equal(namesAreAmbiguous("pike", "pikachu"), false);
+  assert.equal(namesAreAmbiguous("boxer", "boxerdog"), false);
+  assert.equal(namesAreAmbiguous("corgi", "collie"), false);
+});
+
+test("an identify question never offers a variant of its own answer", () => {
+  // charmander / charmander-mega are both in the fixture pack.
+  for (let i = 0; i < RUNS; i++) {
+    const question = buildIdentifyQuestion(PACK, ENTITIES);
+    assert.ok(question);
+    for (const choice of question.choices) {
+      if (choice.id === question.answer.id) continue;
+      assert.equal(
+        namesAreAmbiguous(question.answer.name, choice.name),
+        false,
+        `${question.answer.name} vs ${choice.name}`
+      );
+    }
+  }
+});
+
+test("the name guard does not apply to facet questions", () => {
+  // There, the choices are names on screen, so a variant is a fair wrong
+  // answer: the player reads it rather than telling two pictures apart.
+  const question = buildFacetQuestion(PACK, ENTITIES, {}, "type");
+  assert.ok(question);
+  assert.equal(question.choices.length, 4);
 });

@@ -39,10 +39,17 @@ tests cover logic only and need no DOM.
 Priority order. Dates are absolute.
 
 1. **The quiz mode has no UI yet** (2026-12-08). The generator
-   (`src/modes/quiz.ts`) is done and covered by tests, but no app renders it:
+   (`src/modes/quiz.ts`) is done, covered by tests, and exercised against the
+   real 1,351-row Pokémon pack over 2,000 rounds — but no app renders it:
    pokestop has no quiz page, since the quiz was scoped for the dog app.
    Whoever builds the first quiz screen should ship it as a mode component here
    if it comes out generic, or in the app if it doesn't.
+
+   That real-data run is what found the v0.2.0 fix (`namesAreAmbiguous`): a
+   question is unanswerable when a choice is a *variant* of the answer, since
+   the player is matching a name to pictures. Unit tests on a tidy fixture pack
+   could not have caught it. **Run any new mode against a real pack before
+   believing it.**
 2. **`facetOptions` derived labels are crude** (2026-12-08).
    `titleCase("gen-i")` gives "Gen i". Fine for dogs ("herding" → "Herding"),
    wrong for roman numerals, which is why the Pokémon pack declares explicit

@@ -62,6 +62,7 @@ export {
   buildIdentifyQuestion,
   buildQuizQuestion,
   isCorrect,
+  namesAreAmbiguous,
   questionFacet,
   quizzableFacets,
 } from "./modes/quiz";
