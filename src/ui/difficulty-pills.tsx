@@ -32,11 +32,7 @@ function DifficultyPills<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={
-        equalWidth
-          ? "flex w-full max-w-sm flex-nowrap gap-2"
-          : "flex flex-wrap gap-3"
-      }
+      className={equalWidth ? "flex w-full max-w-sm flex-nowrap gap-2" : "flex flex-wrap gap-3"}
     >
       {options.map((opt) => (
         <Button
@@ -44,16 +40,10 @@ function DifficultyPills<T extends string>({
           size="md"
           selected={value === opt.value}
           onClick={() => onChange(opt.value)}
-          className={
-            equalWidth
-              ? "flex-1 whitespace-nowrap px-2 capitalize"
-              : "capitalize"
-          }
+          className={equalWidth ? "flex-1 whitespace-nowrap px-2 capitalize" : "capitalize"}
         >
           {opt.label}
-          {opt.hint && (
-            <span className="font-normal opacity-70">({opt.hint})</span>
-          )}
+          {opt.hint && <span className="font-normal opacity-70">({opt.hint})</span>}
         </Button>
       ))}
     </div>

@@ -18,7 +18,7 @@ const RUNS = 300;
 test("quizzableFacets lists only the facets with a quiz spec", () => {
   assert.deepEqual(
     quizzableFacets(PACK).map((f) => f.key),
-    ["type", "color"]
+    ["type", "color"],
   );
 });
 
@@ -28,10 +28,10 @@ test("a facet question has exactly one choice carrying the asked value", () => {
     assert.ok(question);
 
     const holders = question.choices.filter((c) =>
-      facetValues(c, question.facetKey).includes(question.facetValue)
+      facetValues(c, question.facetKey).includes(question.facetValue),
     );
     assert.equal(holders.length, 1);
-    assert.equal(holders[0].id, question.answer.id);
+    assert.equal(holders[0]?.id, question.answer.id);
   }
 });
 
@@ -69,18 +69,14 @@ test("facet distractors are not drawn at random from the whole pool", () => {
     for (const choice of question.choices) {
       if (choice.id === question.answer.id) continue;
       total++;
-      const sameGen =
-        choice.facets.generation === question.answer.facets.generation;
+      const sameGen = choice.facets.generation === question.answer.facets.generation;
       const sameColour = choice.facets.color === question.answer.facets.color;
       if (sameGen || sameColour) shared++;
     }
   }
 
   assert.ok(total > 0);
-  assert.ok(
-    shared / total > 0.6,
-    `expected most distractors to share a facet, got ${shared}/${total}`
-  );
+  assert.ok(shared / total > 0.6, `expected most distractors to share a facet, got ${shared}/${total}`);
 });
 
 test("an identify question only offers entities with a usable image", () => {
@@ -180,7 +176,7 @@ test("an identify question never offers a variant of its own answer", () => {
       assert.equal(
         namesAreAmbiguous(question.answer.name, choice.name),
         false,
-        `${question.answer.name} vs ${choice.name}`
+        `${question.answer.name} vs ${choice.name}`,
       );
     }
   }

@@ -9,13 +9,7 @@ export interface TestEntity extends Entity {
   id: number;
 }
 
-function entity(
-  id: number,
-  name: string,
-  types: string[],
-  generation: string,
-  color: string
-): TestEntity {
+function entity(id: number, name: string, types: string[], generation: string, color: string): TestEntity {
   return {
     id,
     name,
@@ -48,10 +42,7 @@ export const NO_IMAGE_ID = 99;
 export const PACK: Pack<TestEntity> = {
   id: "test",
   label: "Test",
-  entities: [
-    ...ENTITIES,
-    entity(NO_IMAGE_ID, "spriteless", ["normal"], "gen-i", "white"),
-  ],
+  entities: [...ENTITIES, entity(NO_IMAGE_ID, "spriteless", ["normal"], "gen-i", "white")],
   facets: [
     {
       key: "type",

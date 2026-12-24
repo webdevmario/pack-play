@@ -10,11 +10,8 @@ interface Props {
 /** End-of-game banner shared by matching, word search and hide & seek. */
 function WinBanner({ title, detail }: Props) {
   return (
-    <div
-      role="status"
-      className="mb-6 rounded-card border border-success/30 bg-success/10 p-5 text-center"
-    >
-      <p className="mb-1 inline-flex items-center gap-2 text-2xl font-bold text-success">
+    <div role="status" className="rounded-card border-success/30 bg-success/10 mb-6 border p-5 text-center">
+      <p className="text-success mb-1 inline-flex items-center gap-2 text-2xl font-bold">
         <PartyPopper aria-hidden className="h-6 w-6" />
         {title}
       </p>

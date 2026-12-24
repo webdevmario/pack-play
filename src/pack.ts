@@ -109,17 +109,11 @@ export function facetValues(entity: Entity, key: string): readonly string[] {
 }
 
 /** The first facet value, i.e. the primary one for ordered `multi` facets. */
-export function primaryFacetValue(
-  entity: Entity,
-  key: string
-): string | undefined {
+export function primaryFacetValue(entity: Entity, key: string): string | undefined {
   return facetValues(entity, key)[0];
 }
 
-export function findFacet(
-  pack: FacetHost,
-  key: string
-): FacetDef | undefined {
+export function findFacet(pack: FacetHost, key: string): FacetDef | undefined {
   return pack.facets.find((f) => f.key === key);
 }
 
@@ -130,7 +124,7 @@ export function findFacet(
 export function facetOptions<E extends Entity>(
   pack: Pack<E>,
   key: string,
-  entities: readonly E[] = pack.entities
+  entities: readonly E[] = pack.entities,
 ): readonly FacetOption[] {
   const def = findFacet(pack, key);
   if (def?.values) return def.values;
@@ -140,9 +134,7 @@ export function facetOptions<E extends Entity>(
     for (const value of facetValues(entity, key)) seen.add(value);
   }
 
-  return [...seen]
-    .sort()
-    .map((value) => ({ value, label: titleCase(value) }));
+  return [...seen].sort().map((value) => ({ value, label: titleCase(value) }));
 }
 
 /** "breed-group" / "breed_group" -> "Breed group". Used for derived labels. */
@@ -164,7 +156,7 @@ export function similarityScore(
   pack: FacetHost,
   answer: Entity,
   candidate: Entity,
-  ignoreFacetKey?: string
+  ignoreFacetKey?: string,
 ): number {
   let score = 0;
 

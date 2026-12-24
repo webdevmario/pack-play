@@ -82,15 +82,16 @@ function Modal({ open, onClose, label, children, className }: Props) {
       const panel = panelRef.current;
       if (!panel) return;
 
-      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE))
-        .filter((el) => el.offsetParent !== null || el === document.activeElement);
-      if (items.length === 0) {
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement,
+      );
+      const first = items[0];
+      const last = items.at(-1);
+      if (!first || !last) {
         e.preventDefault();
         return;
       }
 
-      const first = items[0];
-      const last = items[items.length - 1];
       const active = document.activeElement;
 
       // Wrap at both ends so focus can never leave the dialog.
@@ -102,20 +103,22 @@ function Modal({ open, onClose, label, children, className }: Props) {
         first.focus();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   if (!open) return null;
 
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the backdrop: a click closes it, and the keyboard has Escape
     <div
       className={cn(
         "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm",
-        !reduced && "animate-modal-backdrop"
+        !reduced && "animate-modal-backdrop",
       )}
       onClick={onClose}
       onKeyDown={onKeyDown}
     >
+      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- only keeps a click inside from reaching the backdrop */}
       <div
         ref={panelRef}
         role="dialog"
@@ -123,11 +126,7 @@ function Modal({ open, onClose, label, children, className }: Props) {
         aria-label={label}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={cn(
-          "outline-none",
-          !reduced && "animate-modal-panel",
-          className
-        )}
+        className={cn("outline-none", !reduced && "animate-modal-panel", className)}
       >
         {children}
       </div>

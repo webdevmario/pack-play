@@ -11,7 +11,7 @@ from, a Tailwind preset, and the query layer that filters and samples a pack.
 ## Installing
 
 ```bash
-npm i github:webdevmario/pack-play#v0.2.0
+npm i github:webdevmario/pack-play#v0.2.1
 ```
 
 It ships **TypeScript sources, not a build**. In a Next app, transpile it:
@@ -161,9 +161,9 @@ search grid need. Re-skin by redefining the variables, not by editing the preset
 ## Development
 
 ```bash
-npm run typecheck   # tsc --noEmit over src, tests and the preset
+npm run format      # Prettier
 npm test            # compiles the pure logic to CJS and runs node --test
-npm run build       # both
+npm run validate    # types, lint, formatting and tests
 ```
 
 There is no bundling step by design: the host app's bundler transpiles the

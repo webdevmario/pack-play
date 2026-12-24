@@ -16,17 +16,9 @@ interface Props {
 function PageHeader({ title, subtitle, children, className }: Props) {
   return (
     <header className={cn("mb-8 mt-8 flex flex-col items-center", className)}>
-      <h1 className="text-3xl font-bold uppercase tracking-widest text-text">
-        {title}
-      </h1>
-      {subtitle && (
-        <p className="mt-2 text-sm text-text-muted">{subtitle}</p>
-      )}
-      {children && (
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          {children}
-        </div>
-      )}
+      <h1 className="text-text text-3xl font-bold uppercase tracking-widest">{title}</h1>
+      {subtitle && <p className="text-text-muted mt-2 text-sm">{subtitle}</p>}
+      {children && <div className="mt-6 flex flex-wrap items-center justify-center gap-3">{children}</div>}
     </header>
   );
 }

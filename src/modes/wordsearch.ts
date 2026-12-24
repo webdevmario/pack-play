@@ -1,4 +1,5 @@
 import type { Entity } from "../pack";
+import { pickOne } from "../random";
 
 export type Direction = readonly [number, number];
 
@@ -56,21 +57,13 @@ export interface WordSearchSpec {
  * Callers sample more entities than `wordCount` because this rejects a good
  * share of them (form names, hyphenated breeds).
  */
-export function wordSearchCandidates(
-  entities: readonly Entity[],
-  spec: WordSearchSpec = {}
-): string[] {
+export function wordSearchCandidates(entities: readonly Entity[], spec: WordSearchSpec = {}): string[] {
   const minLength = spec.minLength ?? 3;
   const maxLength = spec.maxLength ?? 10;
 
   return entities
     .map((entity) => entity.name.toUpperCase())
-    .filter(
-      (name) =>
-        name.length >= minLength &&
-        name.length <= maxLength &&
-        /^[A-Z]+$/.test(name)
-    );
+    .filter((name) => name.length >= minLength && name.length <= maxLength && /^[A-Z]+$/.test(name));
 }
 
 export function canPlace(
@@ -79,26 +72,22 @@ export function canPlace(
   row: number,
   col: number,
   dir: Direction,
-  gridSize: number
+  gridSize: number,
 ): boolean {
   for (let i = 0; i < word.length; i++) {
     const r = row + dir[0] * i;
     const c = col + dir[1] * i;
     if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) return false;
-    if (grid[r][c] && grid[r][c] !== word[i]) return false;
+    const letter = grid[r]?.[c];
+    if (letter && letter !== word[i]) return false;
   }
   return true;
 }
 
-function placeWord(
-  grid: string[][],
-  word: string,
-  row: number,
-  col: number,
-  dir: Direction
-): void {
+function placeWord(grid: string[][], word: string, row: number, col: number, dir: Direction): void {
   for (let i = 0; i < word.length; i++) {
-    grid[row + dir[0] * i][col + dir[1] * i] = word[i];
+    const line = grid[row + dir[0] * i];
+    if (line) line[col + dir[1] * i] = word.charAt(i);
   }
 }
 
@@ -107,24 +96,18 @@ function placeWord(
  * fit after {@link PLACEMENT_ATTEMPTS} random placements are dropped, so the
  * returned `words` is what is actually in the grid — never a wish list.
  */
-export function buildWordSearch(
-  candidates: readonly string[],
-  spec: WordSearchSpec = {}
-): WordSearchPuzzle {
+export function buildWordSearch(candidates: readonly string[], spec: WordSearchSpec = {}): WordSearchPuzzle {
   const gridSize = spec.gridSize ?? 14;
   const wordCount = spec.wordCount ?? 8;
 
-  const grid: string[][] = Array.from({ length: gridSize }, () =>
-    Array.from({ length: gridSize }, () => "")
-  );
+  const grid: string[][] = Array.from({ length: gridSize }, () => Array.from({ length: gridSize }, () => ""));
   const words: PlacedWord[] = [];
 
   for (const word of candidates) {
     if (words.length >= wordCount) break;
 
     for (let attempt = 0; attempt < PLACEMENT_ATTEMPTS; attempt++) {
-      const direction =
-        DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
+      const direction = pickOne(DIRECTIONS);
       const startRow = Math.floor(Math.random() * gridSize);
       const startCol = Math.floor(Math.random() * gridSize);
 
@@ -137,11 +120,9 @@ export function buildWordSearch(
   }
 
   // Fill what's left with noise.
-  for (let r = 0; r < gridSize; r++) {
-    for (let c = 0; c < gridSize; c++) {
-      if (!grid[r][c]) {
-        grid[r][c] = LETTERS[Math.floor(Math.random() * LETTERS.length)];
-      }
+  for (const line of grid) {
+    for (const [c, letter] of line.entries()) {
+      if (!letter) line[c] = LETTERS.charAt(Math.floor(Math.random() * LETTERS.length));
     }
   }
 
@@ -152,11 +133,7 @@ export function buildWordSearch(
 export function wordCells(placed: PlacedWord): string[] {
   const cells: string[] = [];
   for (let i = 0; i < placed.word.length; i++) {
-    cells.push(
-      `${placed.startRow + placed.direction[0] * i}-${
-        placed.startCol + placed.direction[1] * i
-      }`
-    );
+    cells.push(`${placed.startRow + placed.direction[0] * i}-${placed.startCol + placed.direction[1] * i}`);
   }
   return cells;
 }
@@ -166,17 +143,19 @@ export function wordCells(placed: PlacedWord): string[] {
  * selection can never bend mid-word.
  */
 export function isStraightLine(cells: readonly string[]): boolean {
-  if (cells.length < 2) return true;
+  let step: { rows: number; cols: number } | undefined;
+  let last: { row: number; col: number } | undefined;
 
-  const [r0, c0] = cells[0].split("-").map(Number);
-  const [r1, c1] = cells[1].split("-").map(Number);
-  const dr = Math.sign(r1 - r0);
-  const dc = Math.sign(c1 - c0);
-
-  for (let i = 1; i < cells.length; i++) {
-    const [r, c] = cells[i].split("-").map(Number);
-    const [pr, pc] = cells[i - 1].split("-").map(Number);
-    if (r - pr !== dr || c - pc !== dc) return false;
+  for (const cell of cells) {
+    const [row = NaN, col = NaN] = cell.split("-").map(Number);
+    if (last) {
+      const rows = row - last.row;
+      const cols = col - last.col;
+      // The first move sets the direction, one cell at a time.
+      step ??= { rows: Math.sign(rows), cols: Math.sign(cols) };
+      if (rows !== step.rows || cols !== step.cols) return false;
+    }
+    last = { row, col };
   }
   return true;
 }
@@ -185,19 +164,13 @@ export function isStraightLine(cells: readonly string[]): boolean {
  * The unfound word this selection spells, or null. Matches in either
  * direction, so a word can be traced from whichever end the player starts at.
  */
-export function matchSelection(
-  words: readonly PlacedWord[],
-  cells: readonly string[]
-): PlacedWord | null {
+export function matchSelection(words: readonly PlacedWord[], cells: readonly string[]): PlacedWord | null {
   const selection = cells.join(",");
 
   for (const placed of words) {
     if (placed.found) continue;
     const forward = wordCells(placed);
-    if (
-      selection === forward.join(",") ||
-      selection === [...forward].reverse().join(",")
-    ) {
+    if (selection === forward.join(",") || selection === [...forward].reverse().join(",")) {
       return placed;
     }
   }

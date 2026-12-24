@@ -38,9 +38,7 @@ export interface IdentifyQuestion<E extends Entity> {
   answer: E;
 }
 
-export type QuizQuestion<E extends Entity> =
-  | FacetQuestion<E>
-  | IdentifyQuestion<E>;
+export type QuizQuestion<E extends Entity> = FacetQuestion<E> | IdentifyQuestion<E>;
 
 export interface QuizSpec {
   /** Total choices including the answer. Defaults to 4. */
@@ -77,12 +75,9 @@ export function namesAreAmbiguous(a: string, b: string): boolean {
   const second = b.toLowerCase();
   if (first === second) return true;
 
-  const [shorter, longer] =
-    first.length < second.length ? [first, second] : [second, first];
+  const [shorter, longer] = first.length < second.length ? [first, second] : [second, first];
 
-  return (
-    longer.startsWith(shorter) && /[-\s_]/.test(longer.charAt(shorter.length))
-  );
+  return longer.startsWith(shorter) && /[-\s_]/.test(longer.charAt(shorter.length));
 }
 
 /** Facets the pack has marked quizzable. */
@@ -107,7 +102,7 @@ export function buildFacetQuestion<E extends Entity>(
   pack: Pack<E>,
   pool: readonly E[],
   spec: QuizSpec = {},
-  facetKey?: string
+  facetKey?: string,
 ): FacetQuestion<E> | null {
   const choiceCount = spec.choiceCount ?? 4;
   const candidateFacets = facetKey
@@ -124,12 +119,8 @@ export function buildFacetQuestion<E extends Entity>(
     }
 
     for (const value of shuffle([...values])) {
-      const holders = pool.filter((e) =>
-        facetValues(e, def.key).includes(value)
-      );
-      const nonHolders = pool.filter(
-        (e) => !facetValues(e, def.key).includes(value)
-      );
+      const holders = pool.filter((e) => facetValues(e, def.key).includes(value));
+      const nonHolders = pool.filter((e) => !facetValues(e, def.key).includes(value));
 
       // The answer comes from the holders and every wrong answer from the
       // non-holders, so exactly one choice ever carries the value.
@@ -137,16 +128,10 @@ export function buildFacetQuestion<E extends Entity>(
       if (nonHolders.length < choiceCount - 1) continue;
 
       const answer = pickOne(holders);
-      const distractors = pickDistractors(
-        pack,
-        nonHolders,
-        answer,
-        choiceCount - 1,
-        {
-          similarity: spec.similarity ?? "related",
-          ignoreFacetKey: def.key,
-        }
-      );
+      const distractors = pickDistractors(pack, nonHolders, answer, choiceCount - 1, {
+        similarity: spec.similarity ?? "related",
+        ignoreFacetKey: def.key,
+      });
       if (distractors.length < choiceCount - 1) continue;
 
       return {
@@ -171,7 +156,7 @@ export function buildFacetQuestion<E extends Entity>(
 export function buildIdentifyQuestion<E extends Entity>(
   pack: Pack<E>,
   pool: readonly E[],
-  spec: QuizSpec = {}
+  spec: QuizSpec = {},
 ): IdentifyQuestion<E> | null {
   const choiceCount = spec.choiceCount ?? 4;
   const hasImage = pack.hasImage;
@@ -181,9 +166,7 @@ export function buildIdentifyQuestion<E extends Entity>(
   const answer = pickOne(usable);
 
   // Variants of the answer can't serve as wrong answers: see namesAreAmbiguous.
-  const eligible = usable.filter(
-    (e) => e.id === answer.id || !namesAreAmbiguous(answer.name, e.name)
-  );
+  const eligible = usable.filter((e) => e.id === answer.id || !namesAreAmbiguous(answer.name, e.name));
 
   const distractors = pickDistractors(pack, eligible, answer, choiceCount - 1, {
     similarity: spec.similarity ?? "related",
@@ -193,10 +176,7 @@ export function buildIdentifyQuestion<E extends Entity>(
   return {
     kind: "identify",
     present: "image",
-    prompt: (spec.identifyPrompt ?? DEFAULT_IDENTIFY_PROMPT).replace(
-      "{name}",
-      answer.name
-    ),
+    prompt: (spec.identifyPrompt ?? DEFAULT_IDENTIFY_PROMPT).replace("{name}", answer.name),
     choices: shuffle([answer, ...distractors]),
     answer,
   };
@@ -209,37 +189,26 @@ export function buildIdentifyQuestion<E extends Entity>(
 export function buildQuizQuestion<E extends Entity>(
   pack: Pack<E>,
   pool: readonly E[],
-  spec: QuizSpec = {}
+  spec: QuizSpec = {},
 ): QuizQuestion<E> | null {
   const wantFacet = Math.random() < (spec.facetShare ?? 0.5);
 
   if (wantFacet) {
-    return (
-      buildFacetQuestion(pack, pool, spec) ??
-      buildIdentifyQuestion(pack, pool, spec)
-    );
+    return buildFacetQuestion(pack, pool, spec) ?? buildIdentifyQuestion(pack, pool, spec);
   }
 
-  return (
-    buildIdentifyQuestion(pack, pool, spec) ??
-    buildFacetQuestion(pack, pool, spec)
-  );
+  return buildIdentifyQuestion(pack, pool, spec) ?? buildFacetQuestion(pack, pool, spec);
 }
 
 /** Whether a chosen entity is the question's answer. */
-export function isCorrect<E extends Entity>(
-  question: QuizQuestion<E>,
-  chosen: E
-): boolean {
+export function isCorrect<E extends Entity>(question: QuizQuestion<E>, chosen: E): boolean {
   return chosen.id === question.answer.id;
 }
 
 /** The facet a question was about, for a hint line. */
 export function questionFacet<E extends Entity>(
   pack: Pack<E>,
-  question: QuizQuestion<E>
+  question: QuizQuestion<E>,
 ): FacetDef | undefined {
-  return question.kind === "facet"
-    ? findFacet(pack, question.facetKey)
-    : undefined;
+  return question.kind === "facet" ? findFacet(pack, question.facetKey) : undefined;
 }

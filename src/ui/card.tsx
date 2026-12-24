@@ -12,8 +12,7 @@ const VARIANTS: Record<CardVariant, string> = {
   /** Control/status bars above game boards. */
   bar: "bg-surface-raised border border-border/10",
   /** Clickable grid cards (pokedex entries, home tiles). */
-  interactive:
-    "pp-lift bg-surface-raised border border-border/5 hover:border-border/15",
+  interactive: "pp-lift bg-surface-raised border border-border/5 hover:border-border/15",
 };
 
 const PADDING = {
@@ -29,23 +28,9 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-function Card({
-  variant = "raised",
-  padding = "md",
-  className,
-  children,
-  ...rest
-}: Props) {
+function Card({ variant = "raised", padding = "md", className, children, ...rest }: Props) {
   return (
-    <div
-      className={cn(
-        "rounded-card",
-        VARIANTS[variant],
-        PADDING[padding],
-        className
-      )}
-      {...rest}
-    >
+    <div className={cn("rounded-card", VARIANTS[variant], PADDING[padding], className)} {...rest}>
       {children}
     </div>
   );

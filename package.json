@@ -1,6 +1,6 @@
 {
   "name": "@webdevmario/pack-play",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Data-agnostic mini-game engine: silhouette guessing, word search, matching and facet-driven multiple-choice quizzes over any pack of named, pictured entities.",
   "license": "MIT",
   "repository": {
@@ -28,8 +28,11 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "rm -rf dist-test && tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
-    "build": "npm run typecheck && npm test"
+    "validate": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
   "peerDependencies": {
     "lucide-react": ">=1",
@@ -50,6 +53,10 @@
     "@types/react": "18.3.32",
     "@types/react-dom": "18.3.7",
     "lucide-react": "^1.89.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "3.4.19",
     "typescript": "5.9.3"
   }
