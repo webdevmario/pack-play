@@ -18,19 +18,15 @@ test("an empty query returns the whole pack", () => {
 });
 
 test("withImage and withArt drop rows the pack says have no asset", () => {
-  const ids = entities(queryPack(PACK, { withImage: true })).map(
-    (e: { id: number }) => e.id
-  );
+  const ids = entities(queryPack(PACK, { withImage: true })).map((e: { id: number }) => e.id);
   assert.ok(!ids.includes(NO_IMAGE_ID));
   assert.equal(ids.length, PACK.entities.length - 1);
 });
 
 test("query matches names case-insensitively, as a substring", () => {
   assert.deepEqual(
-    entities(queryPack(PACK, { query: "SAUR" })).map(
-      (e: { name: string }) => e.name
-    ),
-    ["bulbasaur", "ivysaur"]
+    entities(queryPack(PACK, { query: "SAUR" })).map((e: { name: string }) => e.name),
+    ["bulbasaur", "ivysaur"],
   );
 });
 
@@ -41,39 +37,30 @@ test("id matches exactly, whether given as a number or a string", () => {
 });
 
 test("a multi facet filter matches any of the entity's values", () => {
-  const names = entities(
-    queryPack(PACK, { facets: { type: "poison" } })
-  ).map((e: { name: string }) => e.name);
+  const names = entities(queryPack(PACK, { facets: { type: "poison" } })).map(
+    (e: { name: string }) => e.name,
+  );
   assert.deepEqual(names, ["bulbasaur", "ivysaur", "oddish"]);
 });
 
 test("a single facet filter matches on equality", () => {
-  const names = entities(
-    queryPack(PACK, { facets: { generation: "gen-ii" } })
-  ).map((e: { name: string }) => e.name);
-  assert.deepEqual(names, [
-    "cyndaquil",
-    "totodile",
-    "hoothoot",
-    "porygon2",
-    "sudowoodo",
-  ]);
+  const names = entities(queryPack(PACK, { facets: { generation: "gen-ii" } })).map(
+    (e: { name: string }) => e.name,
+  );
+  assert.deepEqual(names, ["cyndaquil", "totodile", "hoothoot", "porygon2", "sudowoodo"]);
 });
 
 test("facet filters compose, and unknown facet keys are ignored", () => {
   const names = entities(
     queryPack(PACK, {
       facets: { type: "water", generation: "gen-ii", nonsense: "x" },
-    })
+    }),
   ).map((e: { name: string }) => e.name);
   assert.deepEqual(names, ["totodile"]);
 });
 
 test("an empty facet value is not a filter", () => {
-  assert.equal(
-    entities(queryPack(PACK, { facets: { type: undefined } })).length,
-    PACK.entities.length
-  );
+  assert.equal(entities(queryPack(PACK, { facets: { type: undefined } })).length, PACK.entities.length);
 });
 
 test("pagination slices the filtered set and reports the pre-slice total", () => {
@@ -83,7 +70,7 @@ test("pagination slices the filtered set and reports the pre-slice total", () =>
   assert.equal(result.total, PACK.entities.length);
   assert.deepEqual(
     result.entities.map((e) => e.name),
-    ["oddish", "charmander", "cyndaquil"]
+    ["oddish", "charmander", "cyndaquil"],
   );
 });
 

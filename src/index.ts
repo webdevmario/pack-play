@@ -6,23 +6,8 @@
  * works off that. See README.md for the shape of a pack.
  */
 
-export type {
-  Entity,
-  FacetDef,
-  FacetHost,
-  FacetOption,
-  FacetQuizSpec,
-  FacetValue,
-  Pack,
-} from "./pack";
-export {
-  facetOptions,
-  facetValues,
-  findFacet,
-  primaryFacetValue,
-  similarityScore,
-  titleCase,
-} from "./pack";
+export type { Entity, FacetDef, FacetHost, FacetOption, FacetQuizSpec, FacetValue, Pack } from "./pack";
+export { facetOptions, facetValues, findFacet, primaryFacetValue, similarityScore, titleCase } from "./pack";
 
 export { pickOne, sample, shuffle } from "./random";
 
@@ -35,12 +20,7 @@ export { buildSilhouetteRound, pickDistractors } from "./modes/silhouette";
 export type { MatchCard } from "./modes/matching";
 export { buildMatchingDeck } from "./modes/matching";
 
-export type {
-  Direction,
-  PlacedWord,
-  WordSearchPuzzle,
-  WordSearchSpec,
-} from "./modes/wordsearch";
+export type { Direction, PlacedWord, WordSearchPuzzle, WordSearchSpec } from "./modes/wordsearch";
 export {
   DIRECTIONS,
   buildWordSearch,
@@ -51,12 +31,7 @@ export {
   wordSearchCandidates,
 } from "./modes/wordsearch";
 
-export type {
-  FacetQuestion,
-  IdentifyQuestion,
-  QuizQuestion,
-  QuizSpec,
-} from "./modes/quiz";
+export type { FacetQuestion, IdentifyQuestion, QuizQuestion, QuizSpec } from "./modes/quiz";
 export {
   buildFacetQuestion,
   buildIdentifyQuestion,

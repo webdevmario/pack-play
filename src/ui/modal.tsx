@@ -82,8 +82,9 @@ function Modal({ open, onClose, label, children, className }: Props) {
       const panel = panelRef.current;
       if (!panel) return;
 
-      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE))
-        .filter((el) => el.offsetParent !== null || el === document.activeElement);
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement,
+      );
       if (items.length === 0) {
         e.preventDefault();
         return;
@@ -102,7 +103,7 @@ function Modal({ open, onClose, label, children, className }: Props) {
         first.focus();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   if (!open) return null;
@@ -111,7 +112,7 @@ function Modal({ open, onClose, label, children, className }: Props) {
     <div
       className={cn(
         "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm",
-        !reduced && "animate-modal-backdrop"
+        !reduced && "animate-modal-backdrop",
       )}
       onClick={onClose}
       onKeyDown={onKeyDown}
@@ -123,11 +124,7 @@ function Modal({ open, onClose, label, children, className }: Props) {
         aria-label={label}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={cn(
-          "outline-none",
-          !reduced && "animate-modal-panel",
-          className
-        )}
+        className={cn("outline-none", !reduced && "animate-modal-panel", className)}
       >
         {children}
       </div>

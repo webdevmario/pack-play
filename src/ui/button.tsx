@@ -10,12 +10,10 @@ const VARIANTS: Record<ButtonVariant, string> = {
    * The page's main call to action. Teal, not the pokeball red, so a CTA never
    * reads as "this control is selected" — see SELECTED below.
    */
-  primary:
-    "bg-cta text-white hover:bg-cta-strong active:brightness-95 focus-visible:outline-cta",
+  primary: "bg-cta text-white hover:bg-cta-strong active:brightness-95 focus-visible:outline-cta",
   secondary:
     "bg-surface-raised text-text border border-border/10 hover:bg-surface-hover hover:border-border/20 focus-visible:outline-border",
-  ghost:
-    "bg-transparent text-text-muted hover:text-text hover:bg-border/5 focus-visible:outline-border",
+  ghost: "bg-transparent text-text-muted hover:text-text hover:bg-border/5 focus-visible:outline-border",
   destructive:
     "bg-transparent text-primary border border-primary/40 hover:bg-primary/10 focus-visible:outline-primary",
 };
@@ -25,8 +23,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
  * distinguishable: previously this reused VARIANTS.primary, which made a
  * chosen difficulty pill and the Start button identical.
  */
-const SELECTED =
-  "bg-primary text-white hover:brightness-110 focus-visible:outline-primary";
+const SELECTED = "bg-primary text-white hover:brightness-110 focus-visible:outline-primary";
 
 const SIZES: Record<ButtonSize, string> = {
   sm: "px-3 py-1.5 text-sm gap-1.5",
@@ -57,7 +54,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(function Button(
     type = "button",
     ...rest
   },
-  ref
+  ref,
 ) {
   return (
     <button
@@ -65,14 +62,14 @@ const Button = forwardRef<HTMLButtonElement, Props>(function Button(
       type={type}
       aria-pressed={selected || undefined}
       className={cn(
-        "inline-flex items-center justify-center rounded-control font-semibold",
+        "rounded-control inline-flex items-center justify-center font-semibold",
         // Only transition what actually changes, so nothing gets promoted needlessly.
         "transition-[background-color,border-color,color,filter] duration-200",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
-        "disabled:opacity-30 disabled:pointer-events-none",
+        "disabled:pointer-events-none disabled:opacity-30",
         selected ? SELECTED : VARIANTS[variant],
         SIZES[size],
-        className
+        className,
       )}
       {...rest}
     >

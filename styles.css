@@ -42,7 +42,9 @@
 
 /* Lift on hover, used by Card variant="interactive". */
 .pp-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .pp-lift:hover {
   transform: translateY(-4px);
@@ -65,7 +67,9 @@
   font-size: clamp(0.55rem, calc(var(--ws-cell, 32px) * 0.5), 0.8rem);
   cursor: pointer;
   border-radius: 4px;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
   user-select: none;
 }
 .ws-cell:hover {

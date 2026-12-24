@@ -3,10 +3,7 @@ import { test } from "node:test";
 
 import { similarityScore } from "../src/pack";
 import { buildMatchingDeck } from "../src/modes/matching";
-import {
-  buildSilhouetteRound,
-  pickDistractors,
-} from "../src/modes/silhouette";
+import { buildSilhouetteRound, pickDistractors } from "../src/modes/silhouette";
 import {
   buildWordSearch,
   canPlace,
@@ -41,10 +38,7 @@ test("a silhouette round honours a custom choice count", () => {
 });
 
 test("a silhouette round returns null when the pool cannot fill the choices", () => {
-  assert.equal(
-    buildSilhouetteRound(PACK, ENTITIES.slice(0, 3), { similarity: "any" }),
-    null
-  );
+  assert.equal(buildSilhouetteRound(PACK, ENTITIES.slice(0, 3), { similarity: "any" }), null);
 });
 
 test("'similar' distractors are the highest-scoring candidates available", () => {
@@ -56,7 +50,10 @@ test("'similar' distractors are the highest-scoring candidates available", () =>
   const scores = picked.map((p) => similarityScore(PACK, answer, p));
   // ivysaur (7) and oddish (5) are the only strong matches; the third is
   // whatever scores next, but the list must be in descending order.
-  assert.deepEqual([...scores].sort((a, b) => b - a), scores);
+  assert.deepEqual(
+    [...scores].sort((a, b) => b - a),
+    scores,
+  );
   assert.equal(scores[0], 7);
   assert.equal(scores[1], 5);
 });
@@ -173,10 +170,7 @@ test("matchSelection matches a word from either end, and skips found words", () 
   const cells = wordCells(placed);
 
   assert.equal(matchSelection(puzzle.words, cells)?.word, "BULBASAUR");
-  assert.equal(
-    matchSelection(puzzle.words, [...cells].reverse())?.word,
-    "BULBASAUR"
-  );
+  assert.equal(matchSelection(puzzle.words, [...cells].reverse())?.word, "BULBASAUR");
   assert.equal(matchSelection(puzzle.words, cells.slice(0, 3)), null);
 
   placed.found = true;

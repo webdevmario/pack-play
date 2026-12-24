@@ -1,20 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import {
-  facetOptions,
-  facetValues,
-  primaryFacetValue,
-  similarityScore,
-  titleCase,
-} from "../src/pack";
+import { facetOptions, facetValues, primaryFacetValue, similarityScore, titleCase } from "../src/pack";
 import { PACK, byName } from "./fixtures";
 
 test("facetValues normalises single and multi facets to arrays", () => {
-  assert.deepEqual(facetValues(byName("bulbasaur"), "type"), [
-    "grass",
-    "poison",
-  ]);
+  assert.deepEqual(facetValues(byName("bulbasaur"), "type"), ["grass", "poison"]);
   assert.deepEqual(facetValues(byName("bulbasaur"), "generation"), ["gen-i"]);
   assert.deepEqual(facetValues(byName("bulbasaur"), "nonsense"), []);
 });
@@ -61,21 +52,18 @@ test("similarityScore never adds the primary bonus and the shared bonus together
 test("similarityScore can ignore the facet a question is about", () => {
   const bulbasaur = byName("bulbasaur");
   // Dropping type removes the primary bonus, leaving generation + colour.
-  assert.equal(
-    similarityScore(PACK, bulbasaur, byName("ivysaur"), "type"),
-    3
-  );
+  assert.equal(similarityScore(PACK, bulbasaur, byName("ivysaur"), "type"), 3);
 });
 
 test("facetOptions derives sorted options when the pack declares none", () => {
   const options = facetOptions(PACK, "generation");
   assert.deepEqual(
     options.map((o) => o.value),
-    ["gen-i", "gen-ii"]
+    ["gen-i", "gen-ii"],
   );
   assert.deepEqual(
     options.map((o) => o.label),
-    ["Gen i", "Gen ii"]
+    ["Gen i", "Gen ii"],
   );
 });
 
@@ -91,13 +79,13 @@ test("facetOptions prefers the pack's declared values and order", () => {
               { value: "gen-i", label: "Gen I — Kanto" },
             ],
           }
-        : f
+        : f,
     ),
   };
 
   assert.deepEqual(
     facetOptions(withValues, "generation").map((o) => o.value),
-    ["gen-ii", "gen-i"]
+    ["gen-ii", "gen-i"],
   );
 });
 

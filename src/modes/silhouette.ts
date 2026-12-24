@@ -40,7 +40,7 @@ export function pickDistractors<E extends Entity>(
   pool: readonly E[],
   answer: E,
   count: number,
-  spec: ChoiceSpec
+  spec: ChoiceSpec,
 ): E[] {
   const others = pool.filter((e) => e.id !== answer.id);
 
@@ -76,19 +76,13 @@ export function pickDistractors<E extends Entity>(
 export function buildSilhouetteRound<E extends Entity>(
   pack: Pack<E>,
   pool: readonly E[],
-  spec: ChoiceSpec
+  spec: ChoiceSpec,
 ): Round<E> | null {
   const choiceCount = spec.choiceCount ?? 4;
   if (pool.length < choiceCount) return null;
 
   const answer = pool[Math.floor(Math.random() * pool.length)];
-  const distractors = pickDistractors(
-    pack,
-    pool,
-    answer,
-    choiceCount - 1,
-    spec
-  );
+  const distractors = pickDistractors(pack, pool, answer, choiceCount - 1, spec);
 
   return { answer, choices: shuffle([answer, ...distractors]) };
 }

@@ -16,5 +16,12 @@
     "declaration": false,
     "sourceMap": false
   },
-  "include": ["src/pack.ts", "src/random.ts", "src/query.ts", "src/modes/*.ts", "src/index.ts", "tests/**/*.ts"]
+  "include": [
+    "src/pack.ts",
+    "src/random.ts",
+    "src/query.ts",
+    "src/modes/*.ts",
+    "src/index.ts",
+    "tests/**/*.ts"
+  ]
 }

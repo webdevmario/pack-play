@@ -1,10 +1,4 @@
-import {
-  facetValues,
-  findFacet,
-  type Entity,
-  type FacetHost,
-  type Pack,
-} from "./pack";
+import { facetValues, findFacet, type Entity, type FacetHost, type Pack } from "./pack";
 import { sample } from "./random";
 
 /**
@@ -36,8 +30,7 @@ export interface PackQuery {
 }
 
 export type PackQueryResult<E extends Entity> =
-  | { ok: true; entities: E[]; total: number }
-  | { ok: false; status: number; error: string };
+  { ok: true; entities: E[]; total: number } | { ok: false; status: number; error: string };
 
 /**
  * Filter, sample or paginate a pack. Returns a result object rather than
@@ -48,10 +41,7 @@ export type PackQueryResult<E extends Entity> =
  * composing them would paginate an already-sampled set. Rejected explicitly
  * rather than silently.
  */
-export function queryPack<E extends Entity>(
-  pack: Pack<E>,
-  params: PackQuery = {}
-): PackQueryResult<E> {
+export function queryPack<E extends Entity>(pack: Pack<E>, params: PackQuery = {}): PackQueryResult<E> {
   let results: readonly E[] = pack.entities;
 
   if (params.withImage && pack.hasImage) {
@@ -113,9 +103,7 @@ export function queryPack<E extends Entity>(
 }
 
 /** A URL/querystring bag, as `req.query` or `URLSearchParams.entries` gives it. */
-export type RawQuery = Readonly<
-  Record<string, string | string[] | undefined>
->;
+export type RawQuery = Readonly<Record<string, string | string[] | undefined>>;
 
 function first(raw: string | string[] | undefined): string | undefined {
   if (raw === undefined) return undefined;
