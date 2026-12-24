@@ -1,5 +1,5 @@
 import { similarityScore, type Entity, type Pack } from "../pack";
-import { shuffle } from "../random";
+import { pickOne, shuffle } from "../random";
 
 /**
  * How close the distractors must be to the answer.
@@ -81,7 +81,7 @@ export function buildSilhouetteRound<E extends Entity>(
   const choiceCount = spec.choiceCount ?? 4;
   if (pool.length < choiceCount) return null;
 
-  const answer = pool[Math.floor(Math.random() * pool.length)];
+  const answer = pickOne(pool);
   const distractors = pickDistractors(pack, pool, answer, choiceCount - 1, spec);
 
   return { answer, choices: shuffle([answer, ...distractors]) };

@@ -2,3 +2,4 @@ node_modules/
 dist-test/
 *.tsbuildinfo
 .DS_Store
+.claude/worktrees/

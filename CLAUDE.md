@@ -32,7 +32,15 @@ tests cover logic only and need no DOM.
   so a `Pack<Entity>` parameter breaks every generic caller.
 - Internal imports are **extensionless**. That is what a bundler expects; it is
   also why the tests compile to CommonJS rather than running TS directly.
-- `tsc --noEmit` and `npm test` are the gate. There is no lint config yet.
+
+## Code standards
+
+Rules: `~/Documents/claude/projects/code-standards/core.md`. `npm run format` writes the shared Prettier formatting (110
+characters). `npm run validate` runs types, lint (Oxlint, shared rules), formatting and tests; it passes before every commit and
+GitHub runs it on every PR. The sources must pass `noUncheckedIndexedAccess`, because host apps type-check them with their own
+settings.
+
+To release: bump `version`, merge, tag the merge commit `vX.Y.Z`, push the tag, then bump the tag in `pokestop` and `pup-parade`.
 
 ## Open work
 
@@ -58,3 +66,5 @@ Priority order. Dates are absolute.
 3. **`./styles.css` export is untested outside Next 15** (2026-12-08). The
    `@import "@webdevmario/pack-play/styles.css"` form relies on the bundler
    honouring the `exports` map for CSS. It works under Next 15 / PostCSS.
+4. **Code standards** (2026-12-24): shared settings and stricter types, v0.2.1 (branch `claude/standards`). Dependency upgrades
+   come later.

@@ -1,3 +1,10 @@
+/** Both positions must be inside the list. */
+function swap<T>(items: T[], i: number, j: number): void {
+  const held = items[i] as T;
+  items[i] = items[j] as T;
+  items[j] = held;
+}
+
 /**
  * Uniform sample without replacement.
  *
@@ -12,7 +19,7 @@ export function sample<T>(items: readonly T[], count: number): T[] {
 
   for (let i = 0; i < n; i++) {
     const j = i + Math.floor(Math.random() * (pool.length - i));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
+    swap(pool, i, j);
   }
 
   return pool.slice(0, n);
@@ -23,7 +30,7 @@ export function shuffle<T>(items: readonly T[]): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
+    swap(out, i, j);
   }
   return out;
 }
@@ -33,5 +40,5 @@ export function pickOne<T>(items: readonly T[]): T {
   if (items.length === 0) {
     throw new Error("pickOne: empty list");
   }
-  return items[Math.floor(Math.random() * items.length)];
+  return items[Math.floor(Math.random() * items.length)] as T;
 }

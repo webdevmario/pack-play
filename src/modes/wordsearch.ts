@@ -1,4 +1,5 @@
 import type { Entity } from "../pack";
+import { pickOne } from "../random";
 
 export type Direction = readonly [number, number];
 
@@ -77,14 +78,16 @@ export function canPlace(
     const r = row + dir[0] * i;
     const c = col + dir[1] * i;
     if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) return false;
-    if (grid[r][c] && grid[r][c] !== word[i]) return false;
+    const letter = grid[r]?.[c];
+    if (letter && letter !== word[i]) return false;
   }
   return true;
 }
 
 function placeWord(grid: string[][], word: string, row: number, col: number, dir: Direction): void {
   for (let i = 0; i < word.length; i++) {
-    grid[row + dir[0] * i][col + dir[1] * i] = word[i];
+    const line = grid[row + dir[0] * i];
+    if (line) line[col + dir[1] * i] = word.charAt(i);
   }
 }
 
@@ -104,7 +107,7 @@ export function buildWordSearch(candidates: readonly string[], spec: WordSearchS
     if (words.length >= wordCount) break;
 
     for (let attempt = 0; attempt < PLACEMENT_ATTEMPTS; attempt++) {
-      const direction = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
+      const direction = pickOne(DIRECTIONS);
       const startRow = Math.floor(Math.random() * gridSize);
       const startCol = Math.floor(Math.random() * gridSize);
 
@@ -117,11 +120,9 @@ export function buildWordSearch(candidates: readonly string[], spec: WordSearchS
   }
 
   // Fill what's left with noise.
-  for (let r = 0; r < gridSize; r++) {
-    for (let c = 0; c < gridSize; c++) {
-      if (!grid[r][c]) {
-        grid[r][c] = LETTERS[Math.floor(Math.random() * LETTERS.length)];
-      }
+  for (const line of grid) {
+    for (const [c, letter] of line.entries()) {
+      if (!letter) line[c] = LETTERS.charAt(Math.floor(Math.random() * LETTERS.length));
     }
   }
 
@@ -142,17 +143,19 @@ export function wordCells(placed: PlacedWord): string[] {
  * selection can never bend mid-word.
  */
 export function isStraightLine(cells: readonly string[]): boolean {
-  if (cells.length < 2) return true;
+  let step: { rows: number; cols: number } | undefined;
+  let last: { row: number; col: number } | undefined;
 
-  const [r0, c0] = cells[0].split("-").map(Number);
-  const [r1, c1] = cells[1].split("-").map(Number);
-  const dr = Math.sign(r1 - r0);
-  const dc = Math.sign(c1 - c0);
-
-  for (let i = 1; i < cells.length; i++) {
-    const [r, c] = cells[i].split("-").map(Number);
-    const [pr, pc] = cells[i - 1].split("-").map(Number);
-    if (r - pr !== dr || c - pc !== dc) return false;
+  for (const cell of cells) {
+    const [row = NaN, col = NaN] = cell.split("-").map(Number);
+    if (last) {
+      const rows = row - last.row;
+      const cols = col - last.col;
+      // The first move sets the direction, one cell at a time.
+      step ??= { rows: Math.sign(rows), cols: Math.sign(cols) };
+      if (rows !== step.rows || cols !== step.cols) return false;
+    }
+    last = { row, col };
   }
   return true;
 }

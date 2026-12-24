@@ -31,7 +31,7 @@ test("a facet question has exactly one choice carrying the asked value", () => {
       facetValues(c, question.facetKey).includes(question.facetValue),
     );
     assert.equal(holders.length, 1);
-    assert.equal(holders[0].id, question.answer.id);
+    assert.equal(holders[0]?.id, question.answer.id);
   }
 });
 

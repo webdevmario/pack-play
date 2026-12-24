@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { MAX_RANDOM, parsePackQuery, queryPack } from "../src/query";
-import { NO_IMAGE_ID, PACK } from "./fixtures";
+import type { Entity } from "../src/pack";
+import { MAX_RANDOM, parsePackQuery, queryPack, type PackQueryResult } from "../src/query";
+import { byName, NO_IMAGE_ID, PACK } from "./fixtures";
 
-function entities(result: ReturnType<typeof queryPack<never>> | any) {
-  assert.equal(result.ok, true);
+function entities<E extends Entity>(result: PackQueryResult<E>): E[] {
+  assert.ok(result.ok);
   return result.entities;
 }
 
@@ -18,35 +19,31 @@ test("an empty query returns the whole pack", () => {
 });
 
 test("withImage and withArt drop rows the pack says have no asset", () => {
-  const ids = entities(queryPack(PACK, { withImage: true })).map((e: { id: number }) => e.id);
+  const ids = entities(queryPack(PACK, { withImage: true })).map((e) => e.id);
   assert.ok(!ids.includes(NO_IMAGE_ID));
   assert.equal(ids.length, PACK.entities.length - 1);
 });
 
 test("query matches names case-insensitively, as a substring", () => {
   assert.deepEqual(
-    entities(queryPack(PACK, { query: "SAUR" })).map((e: { name: string }) => e.name),
+    entities(queryPack(PACK, { query: "SAUR" })).map((e) => e.name),
     ["bulbasaur", "ivysaur"],
   );
 });
 
 test("id matches exactly, whether given as a number or a string", () => {
-  assert.equal(entities(queryPack(PACK, { id: 4 }))[0].name, "charmander");
-  assert.equal(entities(queryPack(PACK, { id: "4" }))[0].name, "charmander");
+  assert.equal(entities(queryPack(PACK, { id: 4 }))[0]?.name, "charmander");
+  assert.equal(entities(queryPack(PACK, { id: "4" }))[0]?.name, "charmander");
   assert.equal(entities(queryPack(PACK, { id: 9999 })).length, 0);
 });
 
 test("a multi facet filter matches any of the entity's values", () => {
-  const names = entities(queryPack(PACK, { facets: { type: "poison" } })).map(
-    (e: { name: string }) => e.name,
-  );
+  const names = entities(queryPack(PACK, { facets: { type: "poison" } })).map((e) => e.name);
   assert.deepEqual(names, ["bulbasaur", "ivysaur", "oddish"]);
 });
 
 test("a single facet filter matches on equality", () => {
-  const names = entities(queryPack(PACK, { facets: { generation: "gen-ii" } })).map(
-    (e: { name: string }) => e.name,
-  );
+  const names = entities(queryPack(PACK, { facets: { generation: "gen-ii" } })).map((e) => e.name);
   assert.deepEqual(names, ["cyndaquil", "totodile", "hoothoot", "porygon2", "sudowoodo"]);
 });
 
@@ -55,7 +52,7 @@ test("facet filters compose, and unknown facet keys are ignored", () => {
     queryPack(PACK, {
       facets: { type: "water", generation: "gen-ii", nonsense: "x" },
     }),
-  ).map((e: { name: string }) => e.name);
+  ).map((e) => e.name);
   assert.deepEqual(names, ["totodile"]);
 });
 
@@ -94,7 +91,7 @@ test("random is capped at MAX_RANDOM", () => {
   const big = {
     ...PACK,
     entities: Array.from({ length: MAX_RANDOM + 50 }, (_, i) => ({
-      ...PACK.entities[0],
+      ...byName("bulbasaur"),
       id: i,
     })),
   };

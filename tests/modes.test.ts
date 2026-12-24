@@ -126,8 +126,8 @@ test("every placed word really is in the grid, in its stated direction", () => {
     for (const placed of puzzle.words) {
       const spelled = wordCells(placed)
         .map((key) => {
-          const [r, c] = key.split("-").map(Number);
-          return puzzle.grid[r][c];
+          const [r = NaN, c = NaN] = key.split("-").map(Number);
+          return puzzle.grid[r]?.[c];
         })
         .join("");
       assert.equal(spelled, placed.word);
@@ -145,12 +145,13 @@ test("a filled grid has no empty cells and only A-Z", () => {
 });
 
 test("canPlace rejects runs that leave the grid or clash", () => {
-  const grid = Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => ""));
+  const top = ["", "", "", ""];
+  const grid = [top, ...Array.from({ length: 3 }, () => ["", "", "", ""])];
   assert.equal(canPlace(grid, "ABCD", 0, 0, [0, 1], 4), true);
   assert.equal(canPlace(grid, "ABCDE", 0, 0, [0, 1], 4), false);
   assert.equal(canPlace(grid, "AB", 0, 0, [-1, 0], 4), false);
 
-  grid[0][1] = "Z";
+  top[1] = "Z";
   assert.equal(canPlace(grid, "AB", 0, 0, [0, 1], 4), false);
   // Overlapping on a letter the word already has is allowed.
   assert.equal(canPlace(grid, "AZ", 0, 0, [0, 1], 4), true);
@@ -167,6 +168,7 @@ test("isStraightLine accepts straight runs and rejects bends", () => {
 test("matchSelection matches a word from either end, and skips found words", () => {
   const puzzle = buildWordSearch(["BULBASAUR"], { wordCount: 1 });
   const placed = puzzle.words[0];
+  assert.ok(placed);
   const cells = wordCells(placed);
 
   assert.equal(matchSelection(puzzle.words, cells)?.word, "BULBASAUR");
