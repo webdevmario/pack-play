@@ -131,32 +131,23 @@ import { useGameTimer } from "@webdevmario/pack-play/hooks";
 ```
 
 The primitives are written against semantic Tailwind utilities
-(`bg-surface-raised`, `rounded-card`, `text-label`), so a host app needs both
-halves of the contract:
-
-```ts
-// tailwind.config.ts
-import packPlay from "@webdevmario/pack-play/tailwind-preset";
-
-export default {
-  presets: [packPlay],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    // Tailwind only emits classes it can see.
-    "./node_modules/@webdevmario/pack-play/src/**/*.{ts,tsx}",
-  ],
-};
-```
+(`bg-surface-raised`, `rounded-card`, `text-label`), so a host app uses Tailwind 4 and
+imports the engine's stylesheet after it:
 
 ```css
-/* globals.css — before your own rules, so you can override any token */
+/* globals.css */
+@import "tailwindcss";
 @import "@webdevmario/pack-play/styles.css";
+
+/* Re-skin by redefining any token */
+@theme {
+  --color-primary: #eb5236;
+}
 ```
 
-`styles.css` carries the design tokens as space-separated RGB channels (so
-Tailwind's opacity modifiers work) plus the classes the components and the word
-search grid need. Re-skin by redefining the variables, not by editing the preset.
+`styles.css` carries the design tokens as a Tailwind theme, tells Tailwind to scan the
+engine's own components, and holds the classes the components and the word search grid
+need.
 
 ## Development
 

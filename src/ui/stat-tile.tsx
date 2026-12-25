@@ -46,7 +46,7 @@ function StatTile({
 }: Props) {
   return (
     <div className={cn("text-center", boxed && "rounded-control bg-surface-raised p-3", className)}>
-      <p className="text-label text-text-muted uppercase tracking-wide">{label}</p>
+      <p className="text-label text-text-muted tracking-wide uppercase">{label}</p>
       <p
         className={cn(
           "inline-flex items-center justify-center gap-1.5 font-bold",

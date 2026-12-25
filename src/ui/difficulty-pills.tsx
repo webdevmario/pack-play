@@ -40,7 +40,7 @@ function DifficultyPills<T extends string>({
           size="md"
           selected={value === opt.value}
           onClick={() => onChange(opt.value)}
-          className={equalWidth ? "flex-1 whitespace-nowrap px-2 capitalize" : "capitalize"}
+          className={equalWidth ? "flex-1 px-2 whitespace-nowrap capitalize" : "capitalize"}
         >
           {opt.label}
           {opt.hint && <span className="font-normal opacity-70">({opt.hint})</span>}

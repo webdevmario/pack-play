@@ -13,5 +13,5 @@ export type { DifficultyOption } from "./difficulty-pills";
 /** Shared styling for native inputs and selects so filter rows stay consistent. */
 export const fieldClasses =
   "rounded-control border border-border/10 bg-surface-raised px-4 py-2.5 text-sm text-text " +
-  "placeholder:text-text-muted outline-none transition-colors " +
-  "focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "placeholder:text-text-muted outline-hidden transition-colors " +
+  "focus:border-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";

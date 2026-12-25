@@ -19,7 +19,7 @@ is the whole point of the package.
 | `src/query.ts` | `queryPack`, `parsePackQuery`, `MAX_RANDOM` |
 | `src/modes/` | `silhouette`, `wordsearch`, `matching`, `quiz` |
 | `src/ui/`, `src/hooks/` | the shared primitives and `useGameTimer` / `useReducedMotion` |
-| `tailwind-preset.ts`, `styles.css` | the styling contract the primitives need |
+| `styles.css` | the design tokens (`@theme`) and styles the primitives need |
 | `tests/` | `node --test` over the pure logic, via a CJS compile |
 
 `src/ui` is `.tsx` and is deliberately **excluded** from the test compile — the
@@ -63,8 +63,7 @@ Priority order. Dates are absolute.
    wrong for roman numerals, which is why the Pokémon pack declares explicit
    `values` for generation. Worth a per-facet label override if a second pack
    hits it.
-3. **`./styles.css` export is untested outside Next 15** (2026-12-08). The
-   `@import "@webdevmario/pack-play/styles.css"` form relies on the bundler
-   honouring the `exports` map for CSS. It works under Next 15 / PostCSS.
-4. **Code standards** (2026-12-24): shared settings and stricter types, v0.2.1 (branch `claude/standards`). Dependency upgrades
-   come later.
+3. **`./styles.css` is only tested under Next 16** (2026-12-24). The `@import "@webdevmario/pack-play/styles.css"` form relies on
+   the bundler honouring the `exports` map for CSS, and `@source "./src"` in it needs Tailwind 4.
+
+v0.3.0 (2026-12-24) moved to Tailwind 4: the preset file is gone, and the tokens are a `@theme` block in `styles.css`.
