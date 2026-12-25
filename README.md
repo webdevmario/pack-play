@@ -6,7 +6,7 @@ mode works off that.
 
 Four modes ship: silhouette guessing, word search, matching, and a
 facet-driven multiple-choice quiz. Plus the UI primitives the games are built
-from, a Tailwind preset, and the query layer that filters and samples a pack.
+from, a Tailwind theme, and the query layer that filters and samples a pack.
 
 ## Installing
 
