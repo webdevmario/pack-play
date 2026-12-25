@@ -112,7 +112,7 @@ function Modal({ open, onClose, label, children, className }: Props) {
     // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the backdrop: a click closes it, and the keyboard has Escape
     <div
       className={cn(
-        "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm",
+        "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs",
         !reduced && "animate-modal-backdrop",
       )}
       onClick={onClose}
@@ -126,7 +126,7 @@ function Modal({ open, onClose, label, children, className }: Props) {
         aria-label={label}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={cn("outline-none", !reduced && "animate-modal-panel", className)}
+        className={cn("outline-hidden", !reduced && "animate-modal-panel", className)}
       >
         {children}
       </div>

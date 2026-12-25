@@ -19,7 +19,7 @@ function Skeleton({ className, style }: Props) {
       style={style}
       className={cn("rounded-control bg-surface-raised relative overflow-hidden", className)}
     >
-      <div className="animate-shimmer via-border/10 absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent" />
+      <div className="animate-shimmer via-border/10 absolute inset-0 -translate-x-full bg-linear-to-r from-transparent to-transparent" />
     </div>
   );
 }
