@@ -50,7 +50,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "lucide-react": "^1.89.0",
+    "lucide-react": "^1.90.0",
     "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.1.2000",
     "prettier": "^3.10.3",
